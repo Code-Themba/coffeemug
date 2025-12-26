@@ -1,0 +1,24 @@
+{
+  "name": "coffeemug",
+  "version": "1.0.0",
+  "description": "A donation application for creators to earn money through fan support",
+  "license": "MIT",
+  "author": "Siyethemba Mnqotho",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon --exec ts-node backend/server.ts",
+    "start": "ts-node backend/server.ts"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongoose": "^9.0.2",
+    "nodemon": "^3.1.11"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.0.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
