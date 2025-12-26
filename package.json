@@ -5,12 +5,13 @@
   "license": "MIT",
   "author": "Siyethemba Mnqotho",
   "type": "module",
-  "main": "server.js",
+  "main": "server.ts",
   "scripts": {
     "dev": "nodemon --exec ts-node backend/server.ts",
     "start": "ts-node backend/server.ts"
   },
   "dependencies": {
+    "dotenv": "^17.2.3",
     "express": "^5.2.1",
     "mongoose": "^9.0.2",
     "nodemon": "^3.1.11"

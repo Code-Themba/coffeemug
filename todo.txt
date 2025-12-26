@@ -1,0 +1,26 @@
+Working on Coffee Mug:
+1. Create User Account Model:
+      - username                    : String
+      - email                       : String
+      - password(hashed password)   : String
+      - createdAt                   : Date/DateTime
+      - updatedAt                   : Date/DateTime
+      - verified?                   : Boolean
+      -verifiedAt                   : Date/DateTime
+      
+2. Create User Profile Model:
+      - Display name
+      - About You
+      - What do you do?
+      - Website
+      - Socials [Tik Tok, Twitter, Twitch, Instagram,etc]
+
+3. Support Section:
+      - Messages
+      - Payments and Orders
+      - Supporters
+
+4. Ways to earn section:
+      - Shop
+      - Memberships
+      - Commissions
