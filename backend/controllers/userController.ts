@@ -82,11 +82,10 @@ const registerUser = async (req: Request, res: Response) => {
 };
 
 const updateUserProfile = async (req: Request, res: Response) => {
-  const { userId } = req.params;
   const { fullName, email, bio, socials } = req.body;
 
   try {
-    const userProfile = await UserProfile.findOne({ userId });
+    const userProfile = await UserProfile.findOne({ userId: req.user._id });
     if (!userProfile) {
       return res.status(404).json({ message: "User profile not found" });
     }
@@ -95,7 +94,7 @@ const updateUserProfile = async (req: Request, res: Response) => {
     if (socials) userProfile.socials = socials;
 
     if (email) {
-      const user = await User.findById(userId);
+      const user = await User.findById(req.user._id);
       if (user) {
         user.email = email;
         await user.save();
@@ -103,10 +102,9 @@ const updateUserProfile = async (req: Request, res: Response) => {
     }
     await userProfile.save();
 
-    const updatedProfile = await UserProfile.findOne({ userId }).populate(
-      "userId",
-      "email"
-    );
+    const updatedProfile = await UserProfile.findOne({
+      userId: req.user._id,
+    }).populate("userId", "email");
 
     return res.status(200).json({ profile: updatedProfile });
   } catch (error: any) {

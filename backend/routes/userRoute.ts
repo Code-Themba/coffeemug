@@ -9,9 +9,9 @@ import { protect } from "../middleware/authMiddleware.ts";
 
 const router = express.Router({ mergeParams: true });
 
-router.get("/profile/", protect, getUserProfile);
+router.get("/profile", protect, getUserProfile);
 router.post("/register", registerUser);
 router.post("/login", authenticateUser);
-router.put("/profile/", protect, updateUserProfile);
+router.put("/profile", protect, updateUserProfile);
 
 export default router;
