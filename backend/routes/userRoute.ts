@@ -1,15 +1,13 @@
 import express from "express";
 import {
   authenticateUser,
+  getUserProfile,
   registerUser,
 } from "../controllers/userController.ts";
 
-const router = express.Router();
+const router = express.Router({ mergeParams: true });
 
-router.get("/me", (req, res) => {
-  console.log("Me route accessed");
-  res.status(200).json({ message: "Hello from the Me route!" });
-});
+router.get("/profile/:userId", getUserProfile);
 
 // 2. Updated POST route
 router.post("/register", registerUser);

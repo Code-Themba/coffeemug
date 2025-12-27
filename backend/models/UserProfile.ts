@@ -8,8 +8,10 @@ const userProfileSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
-    name: { type: String, required: true },
-    email: { type: String, required: true },
+    name: {
+      display: { type: String, required: true, unique: true },
+      full: { type: String, required: true },
+    },
     bio: { type: String, default: "" },
     profilePicture: { type: String, default: "" },
     websites: { type: String },

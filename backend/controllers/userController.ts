@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import User from "../models/User.ts";
+import UserProfile from "../models/UserProfile.ts";
 
 const authenticateUser = async (req: Request, res: Response) => {
   const { email, password } = req.body;
@@ -17,12 +18,26 @@ const authenticateUser = async (req: Request, res: Response) => {
   }
 };
 
-const getUserProfile = async (req: Request, res: Response) => {};
+const getUserProfile = async (req: Request, res: Response) => {
+  const { userId } = req.params;
+  console.log("Fetching profile for user ID:", userId);
+  console.log(req.params);
+  try {
+    const userProfile = await UserProfile.findOne({ userId: userId });
+    if (!userProfile) {
+      return res.status(404).json({ message: "User profile not found" });
+    }
+    return res.status(200).json({ profile: userProfile });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "Server error" });
+  }
+};
 
 const registerUser = async (req: Request, res: Response) => {
-  const { email, password } = req.body;
-  if (!email || !password) {
-    return res.status(400).json({ message: "Email and password are required" });
+  const { email, password, displayName, fullName } = req.body;
+  if (!email || !password || !displayName || !fullName) {
+    return res.status(400).json({ message: "All fields are required" });
   }
   // Additional registration logic here
   try {
@@ -31,14 +46,36 @@ const registerUser = async (req: Request, res: Response) => {
       return res.status(400).json({ message: "User already exists" });
     }
 
-    const newUser = new User({ email, password });
-    await newUser.save();
-    res.status(201).json(newUser);
-  } catch (error) {
+    const savedUser = new User({ email, password });
+    await savedUser.save();
+
+    const newProfile = new UserProfile({
+      userId: savedUser._id, // Link the profile to the new User's ID
+      name: {
+        display: displayName,
+        full: fullName,
+      },
+    });
+    await newProfile.save();
+    res.status(201).json({
+      message: "User registered successfully",
+      user: {
+        id: savedUser._id,
+        email: savedUser.email,
+        displayName: newProfile.name.display,
+      },
+    });
+  } catch (error: any) {
     console.log(error);
+
+    // Specific check for that "Duplicate Key" error on display name
+    if (error.code === 11000) {
+      return res.status(400).json({ message: "Display name already taken" });
+    }
+
     return res.status(500).json({ message: "Server error" });
   }
 };
 
 const updateUserProfile = async (req: Request, res: Response) => {};
-export { authenticateUser, registerUser };
+export { authenticateUser, getUserProfile, registerUser };
