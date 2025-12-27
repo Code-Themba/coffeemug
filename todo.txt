@@ -1,3 +1,4 @@
+Backend:
 Working on Coffee Mug:
 1. Create User Account Model:
       - username                    : String
@@ -10,11 +11,12 @@ Working on Coffee Mug:
       
 2. Create User Profile Model:
       - Display name
-      - About You
+      - About You/Bio
       - What do you do?
       - Website
       - Socials [Tik Tok, Twitter, Twitch, Instagram,etc]
 
+UI:
 3. Support Section:
       - Messages
       - Payments and Orders
