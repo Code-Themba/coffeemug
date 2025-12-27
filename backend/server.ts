@@ -1,4 +1,5 @@
 import express from "express";
+import cookieParser from "cookie-parser";
 import connectDB from "./config/dbConfig.ts";
 import userRouter from "./routes/userRoute.ts";
 import dotenv from "dotenv";
@@ -9,6 +10,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 connectDB();
+app.use(cookieParser());
 app.use(express.json());
 app.use("/api/v1/users", userRouter);
 
