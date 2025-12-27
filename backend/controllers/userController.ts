@@ -13,8 +13,7 @@ const authenticateUser = async (req: Request, res: Response) => {
     if (!user || !(await user.matchPassword(password))) {
       return res.status(401).json({ message: "Invalid credentials" });
     }
-    const tokenGenerated = generateToken(res, user.id);
-    console.log(tokenGenerated);
+    generateToken(res, user.id);
     return res.status(200).json({ user_id: user._id });
   } catch (error) {
     return res.status(500).json({ message: "Server error" });
@@ -22,9 +21,13 @@ const authenticateUser = async (req: Request, res: Response) => {
 };
 
 const getUserProfile = async (req: Request, res: Response) => {
-  const { userId } = req.params;
   try {
-    const userProfile = await UserProfile.findOne({ userId: userId });
+    if (!req.user) {
+      return res.status(401).json({ message: "Not authorized, no user found" });
+    }
+    const userProfile = await UserProfile.findOne({
+      userId: req.user._id,
+    }).populate("userId", "email");
     if (!userProfile) {
       return res.status(404).json({ message: "User profile not found" });
     }
