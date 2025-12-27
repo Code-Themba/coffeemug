@@ -20,8 +20,6 @@ const authenticateUser = async (req: Request, res: Response) => {
 
 const getUserProfile = async (req: Request, res: Response) => {
   const { userId } = req.params;
-  console.log("Fetching profile for user ID:", userId);
-  console.log(req.params);
   try {
     const userProfile = await UserProfile.findOne({ userId: userId });
     if (!userProfile) {
@@ -77,5 +75,43 @@ const registerUser = async (req: Request, res: Response) => {
   }
 };
 
-const updateUserProfile = async (req: Request, res: Response) => {};
-export { authenticateUser, getUserProfile, registerUser };
+const updateUserProfile = async (req: Request, res: Response) => {
+  const { userId } = req.params;
+  const { fullName, email, bio, socials } = req.body;
+
+  try {
+    const userProfile = await UserProfile.findOne({ userId });
+    if (!userProfile) {
+      return res.status(404).json({ message: "User profile not found" });
+    }
+    if (fullName) userProfile.name.full = fullName;
+    if (bio) userProfile.bio = bio;
+    if (socials) userProfile.socials = socials;
+
+    if (email) {
+      const user = await User.findById(userId);
+      if (user) {
+        user.email = email;
+        await user.save();
+      }
+    }
+    await userProfile.save();
+
+    const updatedProfile = await UserProfile.findOne({ userId }).populate(
+      "userId",
+      "email"
+    );
+
+    return res.status(200).json({ profile: updatedProfile });
+  } catch (error: any) {
+    console.error(error);
+    // Catch duplicate email or display name errors
+    if (error.code === 11000) {
+      return res
+        .status(400)
+        .json({ message: "Email or Display Name already taken" });
+    }
+    return res.status(500).json({ message: "Server error" });
+  }
+};
+export { authenticateUser, getUserProfile, registerUser, updateUserProfile };
